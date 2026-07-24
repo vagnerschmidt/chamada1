@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Rules for our automatic academic control database
+    match /{document=**} {
+      allow read, write: if true; // In development/preview app, allow access for all collections
+    }
+  }
+}
